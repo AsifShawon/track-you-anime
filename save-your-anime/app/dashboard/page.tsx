@@ -11,6 +11,7 @@ import { toast } from 'sonner'
 import {
   DndContext,
   DragEndEvent,
+  DragOverEvent,
   DragOverlay,
   DragStartEvent,
   PointerSensor,
@@ -341,7 +342,7 @@ export default function DashboardPage() {
     setActiveEntry(entry || null)
   }
 
-  const handleDragOver = (event: { over: { id: string } | null }) => {
+  const handleDragOver = (event: DragOverEvent) => {
     if (event.over) {
       // Check if over a column
       const status = ALL_STATUSES.find(s => s === event.over?.id)
